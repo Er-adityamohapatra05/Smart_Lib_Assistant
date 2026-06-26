@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Library Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Smart Library Assistant</h1>
+      {% if message %}
+        <p class="message">{{ message }}</p>
+      {% endif %}
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="action" value="analyze">
+        <label for="book_image">Upload book cover image</label>
+        <input type="file" id="book_image" name="book_image" accept="image/*">
+
+        <label for="question">Ask a question</label>
+        <input type="text" id="question" name="question" placeholder="What books are about justice?" value="{{ question }}">
+
+        <button type="submit">Analyze</button>
+      </form>
+
+      <form method="post" class="add-book-form">
+        <input type="hidden" name="action" value="add_book">
+        <h2>Add a New Book</h2>
+        <input type="text" name="title" placeholder="Title">
+        <input type="text" name="author" placeholder="Author">
+        <input type="text" name="description" placeholder="Description">
+        <input type="text" name="subjects" placeholder="Subjects">
+        <input type="text" name="isbn" placeholder="ISBN">
+        <input type="text" name="cover_url" placeholder="Cover URL">
+        <button type="submit">Add Book</button>
+      </form>
+
+      <section>
+        <h2>OCR Result</h2>
+        <p>{{ ocr_text or 'No OCR result yet.' }}</p>
+      </section>
+
+      <section>
+        <h2>Identified Book</h2>
+        {% if identified %}
+          <p><strong>Title:</strong> {{ identified.title }}</p>
+          <p><strong>Author:</strong> {{ identified.author }}</p>
+          <p><strong>Description:</strong> {{ identified.description }}</p>
+          <p><strong>ISBN:</strong> {{ identified.isbn }}</p>
+          <p><strong>Subjects:</strong> {{ identified.subjects }}</p>
+        {% else %}
+          <p>No match yet.</p>
+        {% endif %}
+      </section>
+
+      <section>
+        <h2>Gemini Answer</h2>
+        <p>{{ answer or 'No answer yet.' }}</p>
+      </section>
+
+      <section>
+        <h2>Predicted High-Demand Books</h2>
+        <ul>
+          {% for item in predicted %}
+            <li>{{ item.title }} — {{ item.author }} ({{ item.isbn }})</li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 2rem;
+  background: #f5f7fb;
+  color: #222;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+form {
+  display: grid;
+  gap: 0.8rem;
+}
+input, button {
+  padding: 0.7rem;
+  font-size: 1rem;
+}
+button {
+  width: fit-content;
+  background: #1f6feb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+section {
+  margin-top: 1.5rem;
+}
+.message {
+  padding: 0.7rem;
+  background: #e8f5e9;
+  color: #1b5e20;
+  border-radius: 6px;
+}
+.add-book-form {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+}

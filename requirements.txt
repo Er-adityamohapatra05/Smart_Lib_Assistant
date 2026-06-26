@@ -1,0 +1,12 @@
+Flask
+opencv-python
+easyocr
+sentence-transformers
+faiss-cpu
+google-generativeai
+pandas
+numpy
+scikit-learn
+joblib
+python-dotenv
+Pillow
